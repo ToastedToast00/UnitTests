@@ -38,6 +38,26 @@ public class SimpleMathTests
     }
 
     // TODO: Add a new test to test the Divide method with two valid numbers
+    [TestMethod]
+    [DataRow(10, 2)]
+    [DataRow(-20, 4)]
+    [DataRow(5.5, 2.2)]
+    public void Divide_ValidNumbers_ReturnsQuotient(double numerator, double denominator)
+    {
+        double expected = numerator / denominator;
+        double actual = SimpleMath.Divide(numerator, denominator);
+        Assert.AreEqual(expected, actual, 0.0001); // Allowing small tolerance for floating-point
+    }
 
     // TODO: Add a new test to test the subtract method with two valid numbers
+    [TestMethod]
+    [DataRow(10, 5)]
+    [DataRow(-3, -7)]
+    [DataRow(0, 100)]
+    public void Subtract_ValidNumbers_ReturnsDifference(double num1, double num2)
+    {
+        double expected = num1 - num2;
+        double actual = SimpleMath.Subtract(num1, num2);
+        Assert.AreEqual(expected, actual);
+    }
 }
